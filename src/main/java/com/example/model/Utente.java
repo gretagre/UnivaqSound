@@ -8,9 +8,7 @@ import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.example.service.exception.DatiNonValidiException;
-import com.example.service.exception.DuplicatoException;
-import com.example.service.exception.ElementoNonTrovatoException;
+import com.example.service.exception.*;
 
 public class Utente {
     private String nome;
@@ -95,13 +93,14 @@ public class Utente {
         }
     }
 
-    public void creaPlaylist(String nome, String descrizione) throws DuplicatoException, DatiNonValidiException {
+    public Playlist creaPlaylist(String nome, String descrizione) throws DuplicatoException, DatiNonValidiException {
         Playlist nuova = new Playlist(nome, descrizione);
         for (Playlist p : listaPlaylist) {
-            if (p.getNome().equals(nome))
+            if (p.getNome().equals(nuova.getNome()))
                 throw new DuplicatoException("esiste una playlist con questo nome.");
         }
         listaPlaylist.add(nuova);
+        return nuova;
     }
 
     public void modificaPlaylist(Playlist playlist, String nome, String descrizione)
@@ -135,9 +134,7 @@ public class Utente {
 
     /**
      * per verificare quando due oggetti di tipo Utente rappresentano la stessa
-     * persona (hanno la stessa email)
-     * 
-     * @see java.lang.Object#equals(java.lang.Object)
+     * persona (hanno la stessa email) 
      */
     @Override
     public boolean equals(Object o) {
@@ -151,8 +148,6 @@ public class Utente {
 
     /**
      * restituisce il codice hash dell'indirizzo email dell'utente
-     * 
-     * @see java.lang.Object#hashCode()
      */
     @Override
     public int hashCode() {

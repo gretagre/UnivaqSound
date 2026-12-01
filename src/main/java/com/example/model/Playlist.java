@@ -4,13 +4,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import com.example.model.interfacce.Riproducibile;
-import com.example.service.exception.DatiNonValidiException;
-import com.example.service.exception.DuplicatoException;
-import com.example.service.exception.ElementoNonTrovatoException;
+import com.example.service.exception.*;
 
-/* implementa riproducibile */
 public class Playlist implements Riproducibile {
     private String nome;
     private String descrizione;
@@ -20,7 +18,7 @@ public class Playlist implements Riproducibile {
     public Playlist(String nome, String descrizione) throws DatiNonValidiException {
         if (nome == null || nome.trim().isEmpty())
             throw new DatiNonValidiException("Il nome della playlist non può essere vuoto.");
-        this.nome = nome;
+        this.nome = nome.trim();
         this.descrizione = (descrizione != null) ? descrizione : "";
         this.dataCreazione = LocalDate.now();
         this.brani = new ArrayList<>();
@@ -104,11 +102,31 @@ public class Playlist implements Riproducibile {
 
     @Override
     public String getTitolo() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return this.nome;
     }
 
     @Override
     public int getDurata() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return this.durataTotale();
+    }
+    
+    @Override 
+    public String toString() {
+        return nome + " (" + brani.size() + " brani - " + durataTotale() + " secondi)";
+    }
+
+    @Override 
+    public boolean equals (Object o) {
+        if (this == o)
+            return true;
+        if (!(o instanceof Playlist))
+            return false;
+        Playlist playlist = (Playlist) o;
+        return nome.equals(playlist.nome);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nome);
     }
 }
