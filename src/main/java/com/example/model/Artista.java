@@ -4,8 +4,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.example.model.interfacce.Ricercabile;
-
 public abstract class Artista implements Ricercabile, Serializable {
     
     private static final long serialVersionUID = 1L;

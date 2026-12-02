@@ -2,9 +2,6 @@ package com.example.model;
 
 import java.io.Serializable;
 
-import com.example.model.interfacce.Ricercabile;
-import com.example.model.interfacce.Riproducibile;
-
 public class Brano implements Ricercabile, Riproducibile, Serializable {
 
     private static final long serialVersionUID = 1L;
