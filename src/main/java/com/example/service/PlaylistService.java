@@ -2,12 +2,16 @@ package com.example.service;
 
 import java.util.List;
 
-import com.example.model.*;
-import com.example.service.exception.*;
+import com.example.model.Brano;
+import com.example.model.Playlist;
+import com.example.model.Utente;
+import com.example.service.exception.DatiNonValidiException;
+import com.example.service.exception.DuplicatoException;
+import com.example.service.exception.ElementoNonTrovatoException;
 
 public interface PlaylistService {
     Playlist creaPlaylist(Utente utente, String nome, String descrizione) throws DatiNonValidiException, DuplicatoException;
-
+    
     void modificaPlaylist(Utente utente, Playlist playlist, String  nome, String descrizione) throws DatiNonValidiException, ElementoNonTrovatoException, DuplicatoException;
 
     void eliminaPlaylist(Utente utente, Playlist playlist) throws DatiNonValidiException, ElementoNonTrovatoException;

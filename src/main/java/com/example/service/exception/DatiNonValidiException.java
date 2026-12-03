@@ -1,4 +1,4 @@
-package com.example.exception;
+package com.example.service.exception;
 
 /**
  * Eccezione sollevata quando un utente inserisce dati non validi (es. durata negativa)
