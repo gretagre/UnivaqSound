@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 
 import com.example.model.interfacce.Riproducibile;
-import com.example.service.exception.*;
 
 public class Playlist implements Riproducibile {
     private String nome;
@@ -15,11 +14,9 @@ public class Playlist implements Riproducibile {
     private final LocalDate dataCreazione;
     private final List<Brano> brani;
 
-    public Playlist(String nome, String descrizione) throws DatiNonValidiException {
-        if (nome == null || nome.trim().isEmpty())
-            throw new DatiNonValidiException("Il nome della playlist non può essere vuoto.");
-        this.nome = nome.trim();
-        this.descrizione = (descrizione != null) ? descrizione : "";
+    public Playlist(String nome, String descrizione) {
+        this.nome = nome;
+        this.descrizione = descrizione;
         this.dataCreazione = LocalDate.now();
         this.brani = new ArrayList<>();
     }
@@ -48,50 +45,32 @@ public class Playlist implements Riproducibile {
      * metodi set
      */
 
-    public void setNome(String nome) throws DatiNonValidiException {
-        if (nome == null || nome.trim().isEmpty())
-            throw new DatiNonValidiException("Il nome della playlist non può essere vuoto.");
-        this.nome = nome.trim();
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public void setDescrizione(String descrizione) {
-        this.descrizione = (descrizione != null) ? descrizione : "";
+        this.descrizione = descrizione;
     }
 
     /**
      * aggiungi brano
      */
-    public void aggiungiBrano(Brano brano) throws DatiNonValidiException, DuplicatoException {
-        if (brano == null) {
-            throw new DatiNonValidiException("Impossibile aggiungere un brano nullo.");
-        }
-        if (brani.contains(brano)) {
-            throw new DuplicatoException("Il brano è già presente nella playlist.");
-        }
-        brani.add(brano);
+    public boolean aggiungiBrano(Brano brano) {
+        return brani.add(brano);
     }
 
     /**
      * rimuovi brano
      */
-    public void rimuoviBrano(Brano brano) throws DatiNonValidiException, ElementoNonTrovatoException {
-        if (brano == null) {
-            throw new DatiNonValidiException("Impossibile rimuovere un brano nullo.");
-        }
-        if (!brani.contains(brano)) {
-            throw new ElementoNonTrovatoException("Il brano non è presente nella playlist.");
-        }
-        brani.remove(brano);
+    public boolean rimuoviBrano(Brano brano) {
+        return brani.remove(brano);
     }
 
     /**
      * riordina playlist
      */
-    public void spostaBrano(int iPartenza, int iArrivo) throws DatiNonValidiException {
-        if (iPartenza < 0 || iPartenza >= brani.size() || iArrivo >= brani.size() || iArrivo < 0)
-            throw new DatiNonValidiException("indici non validi.");
-        if (iPartenza == iArrivo)
-            return;
+    public void spostaBrano(int iPartenza, int iArrivo) {
         Brano brano = brani.remove(iPartenza);
         brani.add(iArrivo, brano);
     }

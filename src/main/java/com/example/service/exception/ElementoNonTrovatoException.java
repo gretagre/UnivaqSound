@@ -1,4 +1,4 @@
-package com.example.service.exception;
+package com.example.exception;
 
 /** Eccezione sollevata quando un'operazione di ricerca, 
  * modifica o eliminazione fa riferimento ad un elemento 

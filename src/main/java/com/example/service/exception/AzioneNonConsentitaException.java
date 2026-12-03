@@ -1,7 +1,7 @@
-package com.example.service.exception;
+package com.example.exception;
 
 /**
- * Eccezione sollevata quando un'operazione non è ammessa datto stato corrente
+ * Eccezione sollevata quando un'operazione non è ammessa dallo stato corrente
  */
 public class AzioneNonConsentitaException extends Exception {
     public AzioneNonConsentitaException() {

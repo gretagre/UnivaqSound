@@ -1,8 +1,8 @@
-package com.example.service.exception;
+package com.example.exception;
 
 /**
  * *Eccezione generata quando si tenta di avviare la riproduzione
- * di una plaulist o di una coda di riproduzione priva di brani
+ * di una playlist o di una coda di riproduzione priva di brani
  * */
 
 public class PlaylistVuotaException extends Exception {

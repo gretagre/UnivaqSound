@@ -1,4 +1,4 @@
-package com.example.service.exception;
+package com.example.exception;
 
 /**
  * Eccezione sollevata quando si tenta di inserire un elemento

@@ -1,19 +1,17 @@
 package com.example.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.ArrayList;
-import java.util.List;
-
-import com.example.service.exception.*;
 
 public class Utente {
     private String nome;
     private String cognome;
-    private String email;
+    private final String email;
     private LocalDate dataDiNascita;
     private final Set<GenereMusicale> preferenzeMusicali;
     private final List<Playlist> listaPlaylist;
@@ -67,65 +65,28 @@ public class Utente {
         this.cognome = cognome;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
     public void setDataDiNascita(LocalDate dataDiNascita) {
         this.dataDiNascita = dataDiNascita;
     }
 
-    public void aggiungiPreferenza(GenereMusicale genere) throws DatiNonValidiException, DuplicatoException {
-        if (genere == null) {
-            throw new DatiNonValidiException("Il genere musicale non può essere nullo.");
-        }
-        if (!preferenzeMusicali.add(genere)) {
-            throw new DuplicatoException("Il genere " + genere + " è già nelle preferenze.");
-        }
+    public boolean aggiungiPreferenza(GenereMusicale genere) {
+        return preferenzeMusicali.add(genere);
     }
 
-    public void rimuoviPreferenza(GenereMusicale genere) throws DatiNonValidiException, ElementoNonTrovatoException {
-        if (genere == null) {
-            throw new DatiNonValidiException("Il genere musicale non può essere nullo.");
-        }
-        if (!preferenzeMusicali.remove(genere)) {
-            throw new ElementoNonTrovatoException("Il genere " + genere + " non è nelle preferenze.");
-        }
+    public boolean rimuoviPreferenza(GenereMusicale genere) {
+        return preferenzeMusicali.remove(genere);
     }
 
-    public Playlist creaPlaylist(String nome, String descrizione) throws DuplicatoException, DatiNonValidiException {
-        Playlist nuova = new Playlist(nome, descrizione);
-        for (Playlist p : listaPlaylist) {
-            if (p.getNome().equals(nuova.getNome()))
-                throw new DuplicatoException("esiste una playlist con questo nome.");
-        }
-        listaPlaylist.add(nuova);
-        return nuova;
+    public boolean aggiungiPlaylist(Playlist playlist) {
+        return listaPlaylist.add(playlist);
     }
 
-    public void modificaPlaylist(Playlist playlist, String nome, String descrizione)
-            throws DatiNonValidiException, ElementoNonTrovatoException {
-        if (playlist == null)
-            throw new DatiNonValidiException("la playlist da modificare non può essere nulla.");
-        if (!listaPlaylist.contains(playlist))
-            throw new ElementoNonTrovatoException("la playlist non appartiene all'utente.");
-        playlist.setNome(nome);
-        playlist.setDescrizione(descrizione);
+    public boolean eliminaPlaylist(Playlist playlist) {
+        return listaPlaylist.remove(playlist);
     }
 
-    public void eliminaPlaylist(Playlist playlist) throws DatiNonValidiException, ElementoNonTrovatoException {
-        if (playlist == null)
-            throw new DatiNonValidiException("la playlist da eliminare non può essere nulla.");
-        if (!listaPlaylist.remove(playlist))
-            throw new ElementoNonTrovatoException("la playlist non appartiene all'utente.");
-    }
-
-    public void registraAscolto(Brano brano, int durataEffettiva) throws DatiNonValidiException {
-        if (brano == null)
-            throw new DatiNonValidiException("Il brano ascoltato non può essere nullo.");
-        if (durataEffettiva <= 0)
-            throw new DatiNonValidiException("La durata del brano deve essere maggiore di zero.");
-        cronologia.add(new CronologiaAscolti(brano, durataEffettiva));
+    public void registraAscolto(CronologiaAscolti ascolto) {
+        cronologia.add(ascolto);
     }
 
     public int tempoTotaleAscolto() {

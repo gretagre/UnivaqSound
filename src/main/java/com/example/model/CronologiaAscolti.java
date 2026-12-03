@@ -5,12 +5,12 @@ import java.time.LocalDateTime;
 public class CronologiaAscolti {
     private final Brano brano;
     private final LocalDateTime dataOraAscolto;
-    private final int durateEffettiva;
+    private final int durataEffettiva;
 
     public CronologiaAscolti(Brano brano, int durataEffettiva) {
         this.brano = brano;
         this.dataOraAscolto = LocalDateTime.now();
-        this.durateEffettiva = durataEffettiva;
+        this.durataEffettiva = durataEffettiva;
     }
 
     public Brano getBrano() {
@@ -22,6 +22,6 @@ public class CronologiaAscolti {
     }
 
     public int getDurataEffettiva() {
-        return durateEffettiva;
+        return durataEffettiva;
     }
 }
