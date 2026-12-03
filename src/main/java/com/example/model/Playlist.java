@@ -6,8 +6,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import com.example.model.interfacce.Riproducibile;
-
 public class Playlist implements Riproducibile {
     private String nome;
     private String descrizione;
