@@ -1,8 +1,7 @@
 package com.example.service;
 
  /**
-  * Interfaccia funzionale, definisce un criterio di filtro generico
-  * applicabile agli elementi gestiti dai servizi dell'applicazione.
+  * Definisce un criterio di filtro generico applicabile agli elementi gestiti dai servizi dell'applicazione.
   * @param <T> il tipo di elemento su cui valutare il criterio di filtro
   */
 @FunctionalInterface 
