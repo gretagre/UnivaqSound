@@ -1,8 +1,12 @@
 package com.example.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class CronologiaAscolti {
+public class CronologiaAscolti implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
+
     private final Brano brano;
     private final LocalDateTime dataOraAscolto;
     private final int durataEffettiva;
