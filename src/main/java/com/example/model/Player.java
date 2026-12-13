@@ -4,10 +4,10 @@ public class Player {
     private StatoRiproduzione stato;
     private int secondiAvanzamento;
 
-    public Player(CodaRiproduzione coda, StatoRiproduzione stato, int secondiAvanzamento) {
-        this.coda = coda;
-        this.stato = stato;
-        this.secondiAvanzamento = secondiAvanzamento;
+    public Player() {
+        this.coda = new CodaRiproduzione();
+        this.stato = StatoRiproduzione.STOP;
+        this.secondiAvanzamento = 0;
     }
     
     public CodaRiproduzione getCoda() {
