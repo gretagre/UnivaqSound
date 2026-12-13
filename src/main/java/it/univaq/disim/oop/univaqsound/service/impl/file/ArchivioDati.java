@@ -40,7 +40,11 @@ public class ArchivioDati implements Serializable {
     }
 
     public void setArtisti(List<Artista> artisti) {
-        
+        if(artisti != null) {
+            this.artisti = artisti;
+        } else {
+            this.artisti = new ArrayList<>();
+        }
     }
 
     public List<Album> getAlbum() {
@@ -48,7 +52,11 @@ public class ArchivioDati implements Serializable {
     }
 
     public void setAlbum(List<Album> album) {
-
+        if(album != null) {
+            this.album = album;
+        } else {
+            this.album = new ArrayList<>();
+        }
     }
 
     public List<Brano> getBrani() {
@@ -56,7 +64,11 @@ public class ArchivioDati implements Serializable {
     }
 
     public void setBrani(List<Brano> brani) {
-
+        if(brani != null) {
+            this.brani = brani;
+        } else {
+            this.brani = new ArrayList<>();
+        }
     }
 
     public List<Playlist> getPlaylist() {
@@ -64,7 +76,11 @@ public class ArchivioDati implements Serializable {
     }
 
     public void setPlaylist(List<Playlist> playlist) {
-
+        if(playlist != null) {
+            this.playlist = playlist;
+        } else {
+            this.playlist = new ArrayList<>();
+        }
     }
 
     public List<CronologiaAscolti> getCronologiaAscolti() {
@@ -72,7 +88,11 @@ public class ArchivioDati implements Serializable {
     }
 
     public void setCronologiaAscolti(List<CronologiaAscolti> cronologiaAscolti) {
-        
+        if(cronologiaAscolti != null) {
+            this.cronologiaAscolti = cronologiaAscolti;
+        } else {
+            this.cronologiaAscolti = new ArrayList<>();
+        }
     }
 
     public Utente getUtente() {
