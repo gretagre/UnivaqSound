@@ -4,7 +4,8 @@ import com.example.model.StatoRiproduzione;
 import com.example.service.exception.AzioneNonConsentitaException;
 
 public class PlayerService {
-    private Player player;
+    
+    private final Player player;
 
     public PlayerService(Player player) {
         this.player = player;
