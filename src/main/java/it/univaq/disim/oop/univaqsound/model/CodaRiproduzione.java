@@ -7,6 +7,7 @@ import it.univaq.disim.oop.univaqsound.service.exception.*;
 
 public class CodaRiproduzione implements Riproducibile{
 
+    private String titoloCoda;
     private int indiceCorrente = -1;
     private List<Brano> braniInCoda = new ArrayList<>();
     private boolean shuffle;
@@ -16,12 +17,14 @@ public class CodaRiproduzione implements Riproducibile{
         // Costruttore della coda di riproduzione
     }
     @Override 
-    public void getTitolo(String titolo) {
+    public String getTitolo() {
         // Implementazione del metodo getTitolo
+        return this.titoloCoda;
     }
     @Override
-    public void getDurata(int durataSecondi) {
+    public int getDurata() {
         // Implementazione del metodo getDurata
+        int durataTotale = 0;
     }
     public void avviaPlaylist(Playlist playlist) throws PlaylistVuotaException {
         // Avvia la riproduzione della playlist

@@ -5,7 +5,8 @@ import it.univaq.disim.oop.univaqsound.model.StatoRiproduzione;
 import it.univaq.disim.oop.univaqsound.service.exception.AzioneNonConsentitaException;
 
 public class PlayerService {
-    private Player player;
+    
+    private final Player player;
 
     public PlayerService(Player player) {
         this.player = player;
